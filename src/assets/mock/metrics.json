@@ -1,0 +1,160 @@
+[
+  {
+    "metric_id": 1001,
+    "namespace_id": 2,
+    "metric_name": "CPUUtilization",
+    "metric_description": "The percentage of allocated EC2 compute units currently in use on the instance",
+    "unit": "Percent",
+    "dimensions": {
+      "InstanceId": "i-1234567890abcdef0"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-15T10:30:00.000Z"
+  },
+  {
+    "metric_id": 1002,
+    "namespace_id": 2,
+    "metric_name": "NetworkIn",
+    "metric_description": "The number of bytes received by the instance on all network interfaces",
+    "unit": "Bytes",
+    "dimensions": {
+      "InstanceId": "i-1234567890abcdef0"
+    },
+    "statistic_type": "Sum",
+    "is_active": true,
+    "created_date": "2024-01-15T10:35:00.000Z"
+  },
+  {
+    "metric_id": 1003,
+    "namespace_id": 3,
+    "metric_name": "DatabaseConnections",
+    "metric_description": "The number of database connections in use",
+    "unit": "Count",
+    "dimensions": {
+      "DBInstanceIdentifier": "mydb-prod"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-16T09:15:00.000Z"
+  },
+  {
+    "metric_id": 1004,
+    "namespace_id": 3,
+    "metric_name": "CPUUtilization",
+    "metric_description": "The percentage of CPU utilization for the DB instance",
+    "unit": "Percent",
+    "dimensions": {
+      "DBInstanceIdentifier": "mydb-prod"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-16T09:20:00.000Z"
+  },
+  {
+    "metric_id": 1005,
+    "namespace_id": 4,
+    "metric_name": "Duration",
+    "metric_description": "The amount of time that your function code spends processing an event",
+    "unit": "Milliseconds",
+    "dimensions": {
+      "FunctionName": "my-lambda-function"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-17T14:45:00.000Z"
+  },
+  {
+    "metric_id": 1006,
+    "namespace_id": 4,
+    "metric_name": "Invocations",
+    "metric_description": "The number of times your function code is executed",
+    "unit": "Count",
+    "dimensions": {
+      "FunctionName": "my-lambda-function"
+    },
+    "statistic_type": "Sum",
+    "is_active": true,
+    "created_date": "2024-01-17T14:50:00.000Z"
+  },
+  {
+    "metric_id": 1007,
+    "namespace_id": 5,
+    "metric_name": "ConsumedReadCapacityUnits",
+    "metric_description": "The number of read capacity units consumed over the specified time period",
+    "unit": "Count",
+    "dimensions": {
+      "TableName": "UserProfiles"
+    },
+    "statistic_type": "Sum",
+    "is_active": true,
+    "created_date": "2024-01-18T11:20:00.000Z"
+  },
+  {
+    "metric_id": 1008,
+    "namespace_id": 1,
+    "metric_name": "RequestCount",
+    "metric_description": "The number of requests processed by the load balancer",
+    "unit": "Count",
+    "dimensions": {
+      "LoadBalancer": "app/my-load-balancer/50dc6c495c0c9188"
+    },
+    "statistic_type": "Sum",
+    "is_active": true,
+    "created_date": "2024-01-18T15:30:00.000Z"
+  },
+  {
+    "metric_id": 1009,
+    "namespace_id": 1,
+    "metric_name": "TargetResponseTime",
+    "metric_description": "The time elapsed after the request leaves the load balancer until a response is received",
+    "unit": "Seconds",
+    "dimensions": {
+      "LoadBalancer": "app/my-load-balancer/50dc6c495c0c9188"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-18T15:35:00.000Z"
+  },
+  {
+    "metric_id": 1010,
+    "namespace_id": 7,
+    "metric_name": "ActiveUsers",
+    "metric_description": "Number of active users in the application",
+    "unit": "Count",
+    "dimensions": {
+      "Environment": "production",
+      "Region": "us-east-1"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-19T08:00:00.000Z"
+  },
+  {
+    "metric_id": 1011,
+    "namespace_id": 7,
+    "metric_name": "ResponseTime",
+    "metric_description": "Average response time for application requests",
+    "unit": "Milliseconds",
+    "dimensions": {
+      "Environment": "production",
+      "Service": "api-gateway"
+    },
+    "statistic_type": "Average",
+    "is_active": true,
+    "created_date": "2024-01-19T08:05:00.000Z"
+  },
+  {
+    "metric_id": 1012,
+    "namespace_id": 2,
+    "metric_name": "DiskWriteBytes",
+    "metric_description": "Bytes written to all instance store volumes available to the instance",
+    "unit": "Bytes",
+    "dimensions": {
+      "InstanceId": "i-0987654321fedcba0"
+    },
+    "statistic_type": "Sum",
+    "is_active": false,
+    "created_date": "2024-01-20T12:15:00.000Z"
+  }
+]

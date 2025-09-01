@@ -1,0 +1,46 @@
+[
+  {
+    "user_id": 1001,
+    "account_id": "123456789012",
+    "access_key_id": "MOCK-KEY-ID-PROD-001",
+    "secret_key": "MOCK-SECRET-KEY-PROD-ENVIRONMENT-001",
+    "user_name": "cloudwatch-monitor-prod",
+    "policy_arn": "arn:aws:iam::123456789012:policy/CloudWatchReadOnlyAccess",
+    "is_active": true,
+    "created_date": "2024-01-15T10:45:00.000Z",
+    "last_used_date": "2024-02-15T14:30:00.000Z"
+  },
+  {
+    "user_id": 1002,
+    "account_id": "987654321098",
+    "access_key_id": "MOCK-KEY-ID-DEV-002",
+    "secret_key": "MOCK-SECRET-KEY-DEV-ENVIRONMENT-002",
+    "user_name": "cloudwatch-monitor-dev",
+    "policy_arn": "arn:aws:iam::987654321098:policy/CloudWatchReadOnlyAccess",
+    "is_active": true,
+    "created_date": "2024-01-10T09:30:00.000Z",
+    "last_used_date": "2024-02-14T16:45:00.000Z"
+  },
+  {
+    "user_id": 1003,
+    "account_id": "456789123456",
+    "access_key_id": "MOCK-KEY-ID-STAGE-003",
+    "secret_key": "MOCK-SECRET-KEY-STAGING-ENVIRONMENT-003",
+    "user_name": "cloudwatch-monitor-staging",
+    "policy_arn": "arn:aws:iam::456789123456:policy/CloudWatchReadOnlyAccess",
+    "is_active": true,
+    "created_date": "2024-01-20T11:15:00.000Z",
+    "last_used_date": "2024-02-13T10:20:00.000Z"
+  },
+  {
+    "user_id": 1004,
+    "account_id": "789123456789",
+    "access_key_id": "MOCK-KEY-ID-TEST-004",
+    "secret_key": "MOCK-SECRET-KEY-TEST-ENVIRONMENT-004",
+    "user_name": "cloudwatch-monitor-test",
+    "policy_arn": "arn:aws:iam::789123456789:policy/CloudWatchReadOnlyAccess",
+    "is_active": false,
+    "created_date": "2024-01-05T08:50:00.000Z",
+    "last_used_date": "2024-01-30T12:10:00.000Z"
+  }
+]

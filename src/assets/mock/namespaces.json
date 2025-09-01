@@ -1,0 +1,92 @@
+[
+  {
+    "namespace_id": 1,
+    "namespace_name": "AWS/ApplicationELB",
+    "namespace_description": "Application Load Balancer metrics for monitoring load balancer performance",
+    "service_name": "ApplicationELB",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-cloudwatch-metrics.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 2,
+    "namespace_name": "AWS/EC2",
+    "namespace_description": "Amazon EC2 instance metrics including CPU, network, and disk utilization",
+    "service_name": "EC2",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 3,
+    "namespace_name": "AWS/RDS",
+    "namespace_description": "Amazon RDS database metrics for monitoring database performance",
+    "service_name": "RDS",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MonitoringOverview.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 4,
+    "namespace_name": "AWS/Lambda",
+    "namespace_description": "AWS Lambda function execution metrics",
+    "service_name": "Lambda",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/lambda/latest/dg/monitoring-metrics.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 5,
+    "namespace_name": "AWS/DynamoDB",
+    "namespace_description": "Amazon DynamoDB table and global secondary index metrics",
+    "service_name": "DynamoDB",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/monitoring-cloudwatch.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 6,
+    "namespace_name": "AWS/S3",
+    "namespace_description": "Amazon S3 bucket and object-level metrics",
+    "service_name": "S3",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudwatch-monitoring.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 7,
+    "namespace_name": "MyCompany/Application",
+    "namespace_description": "Custom metrics for our main application monitoring",
+    "service_name": "CustomApp",
+    "is_custom": true,
+    "documentation_url": null,
+    "created_date": "2024-01-15T10:00:00.000Z"
+  },
+  {
+    "namespace_id": 8,
+    "namespace_name": "MyCompany/Infrastructure",
+    "namespace_description": "Custom infrastructure metrics for specialized monitoring",
+    "service_name": "Infrastructure",
+    "is_custom": true,
+    "documentation_url": null,
+    "created_date": "2024-01-20T14:30:00.000Z"
+  },
+  {
+    "namespace_id": 9,
+    "namespace_name": "AWS/ECS",
+    "namespace_description": "Amazon ECS service and task metrics",
+    "service_name": "ECS",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/AmazonECS/latest/developerguide/cloudwatch-metrics.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "namespace_id": 10,
+    "namespace_name": "AWS/CloudFront",
+    "namespace_description": "Amazon CloudFront distribution metrics",
+    "service_name": "CloudFront",
+    "is_custom": false,
+    "documentation_url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/viewing-cloudfront-metrics.html",
+    "created_date": "2024-01-01T00:00:00.000Z"
+  }
+]

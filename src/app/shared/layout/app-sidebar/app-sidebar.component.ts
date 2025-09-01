@@ -1,0 +1,209 @@
+import { CommonModule } from '@angular/common';
+import { Component, ElementRef, QueryList, ViewChildren, ChangeDetectorRef } from '@angular/core';
+import { SidebarService } from '../../services/sidebar.service';
+import { NavigationEnd, Router, RouterModule } from '@angular/router';
+import { SafeHtmlPipe } from '../../pipe/safe-html.pipe';
+import { combineLatest, Subscription } from 'rxjs';
+
+type NavItem = {
+  name: string;
+  icon: string;
+  path?: string;
+  new?: boolean;
+  subItems?: { name: string; path: string; pro?: boolean; new?: boolean }[];
+};
+
+@Component({
+  selector: 'app-sidebar',
+  imports: [
+    CommonModule,
+    RouterModule,
+    SafeHtmlPipe
+  ],
+  templateUrl: './app-sidebar.component.html',
+})
+export class AppSidebarComponent {
+
+  // Main nav items
+  navItems: NavItem[] = [
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5.5 3.25C4.25736 3.25 3.25 4.25736 3.25 5.5V8.99998C3.25 10.2426 4.25736 11.25 5.5 11.25H9C10.2426 11.25 11.25 10.2426 11.25 8.99998V5.5C11.25 4.25736 10.2426 3.25 9 3.25H5.5ZM4.75 5.5C4.75 5.08579 5.08579 4.75 5.5 4.75H9C9.41421 4.75 9.75 5.08579 9.75 5.5V8.99998C9.75 9.41419 9.41421 9.74998 9 9.74998H5.5C5.08579 9.74998 4.75 9.41419 4.75 8.99998V5.5ZM5.5 12.75C4.25736 12.75 3.25 13.7574 3.25 15V18.5C3.25 19.7426 4.25736 20.75 5.5 20.75H9C10.2426 20.75 11.25 19.7427 11.25 18.5V15C11.25 13.7574 10.2426 12.75 9 12.75H5.5ZM4.75 15C4.75 14.5858 5.08579 14.25 5.5 14.25H9C9.41421 14.25 9.75 14.5858 9.75 15V18.5C9.75 18.9142 9.41421 19.25 9 19.25H5.5C5.08579 19.25 4.75 18.9142 4.75 18.5V15ZM12.75 5.5C12.75 4.25736 13.7574 3.25 15 3.25H18.5C19.7426 3.25 20.75 4.25736 20.75 5.5V8.99998C20.75 10.2426 19.7426 11.25 18.5 11.25H15C13.7574 11.25 12.75 10.2426 12.75 8.99998V5.5ZM15 4.75C14.5858 4.75 14.25 5.08579 14.25 5.5V8.99998C14.25 9.41419 14.5858 9.74998 15 9.74998H18.5C18.9142 9.74998 19.25 9.41419 19.25 8.99998V5.5C19.25 5.08579 18.9142 4.75 18.5 4.75H15ZM15 12.75C13.7574 12.75 12.75 13.7574 12.75 15V18.5C12.75 19.7426 13.7574 20.75 15 20.75H18.5C19.7426 20.75 20.75 19.7427 20.75 18.5V15C20.75 13.7574 19.7426 12.75 18.5 12.75H15ZM14.25 15C14.25 14.5858 14.5858 14.25 15 14.25H18.5C18.9142 14.25 19.25 14.5858 19.25 15V18.5C19.25 18.9142 18.9142 19.25 18.5 19.25H15C14.5858 19.25 14.25 18.9142 14.25 18.5V15Z" fill="currentColor"></path></svg>`,
+      name: "Dashboard",
+      path: "/dashboard",
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3.25C7.44365 3.25 3.75 6.94365 3.75 11.5V12.5C3.75 17.0563 7.44365 20.75 12 20.75C16.5563 20.75 20.25 17.0563 20.25 12.5V11.5C20.25 6.94365 16.5563 3.25 12 3.25ZM2.25 11.5C2.25 6.11522 6.61522 1.75 12 1.75C17.3848 1.75 21.75 6.11522 21.75 11.5V12.5C21.75 17.8848 17.3848 22.25 12 22.25C6.61522 22.25 2.25 17.8848 2.25 12.5V11.5Z" fill="currentColor"></path><path d="M12 7.75C11.5858 7.75 11.25 8.08579 11.25 8.5V11.5H8.25C7.83579 11.5 7.5 11.8358 7.5 12.25C7.5 12.6642 7.83579 13 8.25 13H11.25V16C11.25 16.4142 11.5858 16.75 12 16.75C12.4142 16.75 12.75 16.4142 12.75 16V13H15.75C16.1642 13 16.5 12.6642 16.5 12.25C16.5 11.8358 16.1642 11.5 15.75 11.5H12.75V8.5C12.75 8.08579 12.4142 7.75 12 7.75Z" fill="currentColor"></path></svg>`,
+      name: "AWS Accounts",
+      path: "/accounts",
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 3.5C7.30558 3.5 3.5 7.30558 3.5 12C3.5 14.1526 4.3002 16.1184 5.61936 17.616C6.17279 15.3096 8.24852 13.5955 10.7246 13.5955H13.2746C15.7509 13.5955 17.8268 15.31 18.38 17.6167C19.6996 16.119 20.5 14.153 20.5 12C20.5 7.30558 16.6944 3.5 12 3.5ZM17.0246 18.8566V18.8455C17.0246 16.7744 15.3457 15.0955 13.2746 15.0955H10.7246C8.65354 15.0955 6.97461 16.7744 6.97461 18.8455V18.856C8.38223 19.8895 10.1198 20.5 12 20.5C13.8798 20.5 15.6171 19.8898 17.0246 18.8566ZM2 12C2 6.47715 6.47715 2 12 2C17.5228 2 22 6.47715 22 12C22 17.5228 17.5228 22 12 22C6.47715 22 2 17.5228 2 12ZM11.9991 7.25C10.8847 7.25 9.98126 8.15342 9.98126 9.26784C9.98126 10.3823 10.8847 11.2857 11.9991 11.2857C13.1135 11.2857 14.0169 10.3823 14.0169 9.26784C14.0169 8.15342 13.1135 7.25 11.9991 7.25ZM8.48126 9.26784C8.48126 7.32499 10.0563 5.75 11.9991 5.75C13.9419 5.75 15.5169 7.32499 15.5169 9.26784C15.5169 11.2107 13.9419 12.7857 11.9991 12.7857C10.0563 12.7857 8.48126 11.2107 8.48126 9.26784Z" fill="currentColor"></path></svg>`,
+      name: "Programmatic Users",
+      path: "/programmatic-users",
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C11.5858 2 11.25 2.33579 11.25 2.75V12C11.25 12.4142 11.5858 12.75 12 12.75H21.25C21.6642 12.75 22 12.4142 22 12C22 6.47715 17.5228 2 12 2ZM12.75 11.25V3.53263C13.2645 3.57761 13.7659 3.66843 14.25 3.80098V3.80099C15.6929 4.19606 16.9827 4.96184 18.0104 5.98959C19.0382 7.01734 19.8039 8.30707 20.199 9.75C20.3316 10.2341 20.4224 10.7355 20.4674 11.25H12.75ZM2 12C2 7.25083 5.31065 3.27489 9.75 2.25415V3.80099C6.14748 4.78734 3.5 8.0845 3.5 12C3.5 16.6944 7.30558 20.5 12 20.5C15.9155 20.5 19.2127 17.8525 20.199 14.25H21.7459C20.7251 18.6894 16.7492 22 12 22C6.47715 22 2 17.5229 2 12Z" fill="currentColor"></path></svg>`,
+      name: "Monitoring",
+      subItems: [
+        { name: "Namespaces", path: "/namespaces" },
+        { name: "Metrics", path: "/metrics" },
+        { name: "Configurations", path: "/configs" },
+        { name: "Assignments", path: "/assignments" },
+        { name: "Alerts", path: "/alerts" },
+      ],
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 1.25C10.7574 1.25 9.75 2.25736 9.75 3.5V4.25H8C6.20507 4.25 4.75 5.70507 4.75 7.5V18.5C4.75 20.2949 6.20507 21.75 8 21.75H16C17.7949 21.75 19.25 20.2949 19.25 18.5V7.5C19.25 5.70507 17.7949 4.25 16 4.25H14.25V3.5C14.25 2.25736 13.2426 1.25 12 1.25ZM14.25 5.75V7C14.25 8.24264 13.2426 9.25 12 9.25C10.7574 9.25 9.75 8.24264 9.75 7V5.75H8C7.0335 5.75 6.25 6.5335 6.25 7.5V18.5C6.25 19.4665 7.0335 20.25 8 20.25H16C16.9665 20.25 17.75 19.4665 17.75 18.5V7.5C17.75 6.5335 16.9665 5.75 16 5.75H14.25ZM11.25 3.5C11.25 3.08579 11.5858 2.75 12 2.75C12.4142 2.75 12.75 3.08579 12.75 3.5V7C12.75 7.41421 12.4142 7.75 12 7.75C11.5858 7.75 11.25 7.41421 11.25 7V3.5Z" fill="currentColor"></path><path d="M9.25 12C9.25 11.5858 9.58579 11.25 10 11.25H14C14.4142 11.25 14.75 11.5858 14.75 12C14.75 12.4142 14.4142 12.75 14 12.75H10C9.58579 12.75 9.25 12.4142 9.25 12Z" fill="currentColor"></path><path d="M9.25 15C9.25 14.5858 9.58579 14.25 10 14.25H14C14.4142 14.25 14.75 14.5858 14.75 15C14.75 15.4142 14.4142 15.75 14 15.75H10C9.58579 15.75 9.25 15.4142 9.25 15Z" fill="currentColor"></path><path d="M9.25 18C9.25 17.5858 9.58579 17.25 10 17.25H12C12.4142 17.25 12.75 17.5858 12.75 18C12.75 18.4142 12.4142 18.75 12 18.75H10C9.58579 18.75 9.25 18.4142 9.25 18Z" fill="currentColor"></path></svg>`,
+      name: "Time Series",
+      path: "/timeseries",
+    },
+  ];
+  // Others nav items
+  othersItems: NavItem[] = [
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M10.5 2.25C9.25736 2.25 8.25 3.25736 8.25 4.5V5.25H5.5C4.25736 5.25 3.25 6.25736 3.25 7.5V18.5C3.25 19.7426 4.25736 20.75 5.5 20.75H18.5C19.7426 20.75 20.75 19.7426 20.75 18.5V7.5C20.75 6.25736 19.7426 5.25 18.5 5.25H15.75V4.5C15.75 3.25736 14.7426 2.25 13.5 2.25H10.5ZM9.75 4.5C9.75 4.08579 10.0858 3.75 10.5 3.75H13.5C13.9142 3.75 14.25 4.08579 14.25 4.5V5.25V6.75C14.25 7.16421 13.9142 7.5 13.5 7.5H10.5C10.0858 7.5 9.75 7.16421 9.75 6.75V5.25V4.5ZM18.5 6.75C18.9142 6.75 19.25 7.08579 19.25 7.5V18.5C19.25 18.9142 18.9142 19.25 18.5 19.25H5.5C5.08579 19.25 4.75 18.9142 4.75 18.5V7.5C4.75 7.08579 5.08579 6.75 5.5 6.75H8.25V6.75C8.25 7.99264 9.25736 9 10.5 9H13.5C14.7426 9 15.75 7.99264 15.75 6.75V6.75H18.5Z" fill="currentColor"></path><path d="M7.5 10.75C7.08579 10.75 6.75 11.0858 6.75 11.5C6.75 11.9142 7.08579 12.25 7.5 12.25H16.5C16.9142 12.25 17.25 11.9142 17.25 11.5C17.25 11.0858 16.9142 10.75 16.5 10.75H7.5Z" fill="currentColor"></path><path d="M7.5 14.25C7.08579 14.25 6.75 14.5858 6.75 15C6.75 15.4142 7.08579 15.75 7.5 15.75H12.5C12.9142 15.75 13.25 15.4142 13.25 15C13.25 14.5858 12.9142 14.25 12.5 14.25H7.5Z" fill="currentColor"></path></svg>`,
+      name: "Settings",
+      path: "/settings",
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C11.5858 2 11.25 2.33579 11.25 2.75V4.25H9.5C8.25736 4.25 7.25 5.25736 7.25 6.5V7.75H5.5C4.25736 7.75 3.25 8.75736 3.25 10V17.5C3.25 18.7426 4.25736 19.75 5.5 19.75H18.5C19.7426 19.75 20.75 18.7426 20.75 17.5V10C20.75 8.75736 19.7426 7.75 18.5 7.75H16.75V6.5C16.75 5.25736 15.7426 4.25 14.5 4.25H12.75V2.75C12.75 2.33579 12.4142 2 12 2ZM15.25 7.75H8.75V6.5C8.75 6.08579 9.08579 5.75 9.5 5.75H14.5C14.9142 5.75 15.25 6.08579 15.25 6.5V7.75ZM4.75 10C4.75 9.58579 5.08579 9.25 5.5 9.25H18.5C18.9142 9.25 19.25 9.58579 19.25 10V17.5C19.25 17.9142 18.9142 18.25 18.5 18.25H5.5C5.08579 18.25 4.75 17.9142 4.75 17.5V10Z" fill="currentColor"></path><path d="M7.5 11.25C7.08579 11.25 6.75 11.5858 6.75 12C6.75 12.4142 7.08579 12.75 7.5 12.75H16.5C16.9142 12.75 17.25 12.4142 17.25 12C17.25 11.5858 16.9142 11.25 16.5 11.25H7.5Z" fill="currentColor"></path><path d="M7.5 14.25C7.08579 14.25 6.75 14.5858 6.75 15C6.75 15.4142 7.08579 15.75 7.5 15.75H12.5C12.9142 15.75 13.25 15.4142 13.25 15C13.25 14.5858 12.9142 14.25 12.5 14.25H7.5Z" fill="currentColor"></path></svg>`,
+      name: "Original Dashboard",
+      path: "/original-dashboard",
+    },
+    {
+      icon: `<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M14 2.75C14 2.33579 14.3358 2 14.75 2C15.1642 2 15.5 2.33579 15.5 2.75V5.73291L17.75 5.73291H19C19.4142 5.73291 19.75 6.0687 19.75 6.48291C19.75 6.89712 19.4142 7.23291 19 7.23291H18.5L18.5 12.2329C18.5 15.5691 15.9866 18.3183 12.75 18.6901V21.25C12.75 21.6642 12.4142 22 12 22C11.5858 22 11.25 21.6642 11.25 21.25V18.6901C8.01342 18.3183 5.5 15.5691 5.5 12.2329L5.5 7.23291H5C4.58579 7.23291 4.25 6.89712 4.25 6.48291C4.25 6.0687 4.58579 5.73291 5 5.73291L6.25 5.73291L8.5 5.73291L8.5 2.75C8.5 2.33579 8.83579 2 9.25 2C9.66421 2 10 2.33579 10 2.75L10 5.73291L14 5.73291V2.75ZM7 7.23291L7 12.2329C7 14.9943 9.23858 17.2329 12 17.2329C14.7614 17.2329 17 14.9943 17 12.2329L17 7.23291L7 7.23291Z" fill="currentColor"></path></svg>`,
+      name: "Authentication",
+      subItems: [
+        { name: "Sign In", path: "/signin" },
+        { name: "Sign Up", path: "/signup" },
+      ],
+    },
+  ];
+
+  openSubmenu: string | null | number = null;
+  subMenuHeights: { [key: string]: number } = {};
+  @ViewChildren('subMenu') subMenuRefs!: QueryList<ElementRef>;
+
+  readonly isExpanded$;
+  readonly isMobileOpen$;
+  readonly isHovered$;
+
+  private subscription: Subscription = new Subscription();
+
+  constructor(
+    public sidebarService: SidebarService,
+    private router: Router,
+    private cdr: ChangeDetectorRef
+  ) {
+    this.isExpanded$ = this.sidebarService.isExpanded$;
+    this.isMobileOpen$ = this.sidebarService.isMobileOpen$;
+    this.isHovered$ = this.sidebarService.isHovered$;
+  }
+
+  ngOnInit() {
+    // Subscribe to router events
+    this.subscription.add(
+      this.router.events.subscribe(event => {
+        if (event instanceof NavigationEnd) {
+          this.setActiveMenuFromRoute(this.router.url);
+        }
+      })
+    );
+
+    // Subscribe to combined observables to close submenus when all are false
+    this.subscription.add(
+      combineLatest([this.isExpanded$, this.isMobileOpen$, this.isHovered$]).subscribe(
+        ([isExpanded, isMobileOpen, isHovered]) => {
+          if (!isExpanded && !isMobileOpen && !isHovered) {
+            // this.openSubmenu = null;
+            // this.savedSubMenuHeights = { ...this.subMenuHeights };
+            // this.subMenuHeights = {};
+            this.cdr.detectChanges();
+          } else {
+            // Restore saved heights when reopening
+            // this.subMenuHeights = { ...this.savedSubMenuHeights };
+            // this.cdr.detectChanges();
+          }
+        }
+      )
+    );
+
+    // Initial load
+    this.setActiveMenuFromRoute(this.router.url);
+  }
+
+  ngOnDestroy() {
+    // Clean up subscriptions
+    this.subscription.unsubscribe();
+  }
+
+  isActive(path: string): boolean {
+    return this.router.url === path;
+  }
+
+  toggleSubmenu(section: string, index: number) {
+    const key = `${section}-${index}`;
+
+    if (this.openSubmenu === key) {
+      this.openSubmenu = null;
+      this.subMenuHeights[key] = 0;
+    } else {
+      this.openSubmenu = key;
+
+      setTimeout(() => {
+        const el = document.getElementById(key);
+        if (el) {
+          this.subMenuHeights[key] = el.scrollHeight;
+          this.cdr.detectChanges(); // Ensure UI updates
+        }
+      });
+    }
+  }
+
+  onSidebarMouseEnter() {
+    this.isExpanded$.subscribe(expanded => {
+      if (!expanded) {
+        this.sidebarService.setHovered(true);
+      }
+    }).unsubscribe();
+  }
+
+  private setActiveMenuFromRoute(currentUrl: string) {
+    const menuGroups = [
+      { items: this.navItems, prefix: 'main' },
+      { items: this.othersItems, prefix: 'others' },
+    ];
+
+    menuGroups.forEach(group => {
+      group.items.forEach((nav, i) => {
+        if (nav.subItems) {
+          nav.subItems.forEach(subItem => {
+            if (currentUrl === subItem.path) {
+              const key = `${group.prefix}-${i}`;
+              this.openSubmenu = key;
+
+              setTimeout(() => {
+                const el = document.getElementById(key);
+                if (el) {
+                  this.subMenuHeights[key] = el.scrollHeight;
+                  this.cdr.detectChanges(); // Ensure UI updates
+                }
+              });
+            }
+          });
+        }
+      });
+    });
+  }
+
+  onSubmenuClick() {
+    console.log('click submenu');
+    this.isMobileOpen$.subscribe(isMobile => {
+      if (isMobile) {
+        this.sidebarService.setMobileOpen(false);
+      }
+    }).unsubscribe();
+  }  
+
+  
+}
